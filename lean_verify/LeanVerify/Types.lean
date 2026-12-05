@@ -1,12 +1,9 @@
+-- Grounded in zenitai (contracts/LaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def zenitaiUnitCostWei : Nat := 1
+def zenitaiMaxCap : Nat := 10000
+def zenitaiDecimals : Nat := 9
+inductive ZenitaiErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
